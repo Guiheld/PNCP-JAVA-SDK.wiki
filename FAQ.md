@@ -24,12 +24,12 @@ quarkus seja melhor rsrs.
 ## Como percorro todos os resultados sem me preocupar com páginas?
 
 Use os métodos `stream...`, que percorrem todas as páginas de forma lazy. Veja
-[Paginação](paginacao.md).
+[Paginação](https://github.com/Guiheld/PNCP-JAVA-SDK/wiki/Pagina%C3%A7%C3%A3o).
 
 ## Recebi um `PncpRateLimitException`. E agora?
 
 Você atingiu o limite de requisições do portal. Reduza a `vazaoPorSegundo`, aumente
-`maxTentativas` e consulte [Limites e resiliência](limites.md).
+`maxTentativas` e consulte [Limites e resiliência](https://github.com/Guiheld/PNCP-JAVA-SDK/wiki/Limites).
 
 ## Um filtro opcional parece não ter efeito. É bug da SDK?
 
