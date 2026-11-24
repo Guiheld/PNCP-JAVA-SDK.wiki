@@ -21,8 +21,8 @@ cobrança.
 
 ## Primeiros passos
 
-Veja [Começando](comecando.md) para instalar e fazer a primeira consulta, ou vá direto para as
-[Consultas disponíveis](consultas.md).
+Veja [começando](https://github.com/Guiheld/PNCP-JAVA-SDK/wiki/Come%C3%A7ando) para instalar e fazer a primeira consulta, ou vá direto para as
+[Consultas disponíveis](https://github.com/Guiheld/PNCP-JAVA-SDK/wiki/Consultas).
 
 !!! note "Escopo"
     Esta SDK cobre a **API de Consulta** do PNCP. A API de Integração (autenticada, para publicar
