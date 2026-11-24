@@ -1,24 +1,57 @@
-# Começando
+# Instalação
 
-## Instalação
+[![Maven Central](https://img.shields.io/maven-central/v/solutions.held/pncp-java-sdk)](https://central.sonatype.com/artifact/solutions.held/pncp-java-sdk)
 
-=== "Maven"
+O **PNCP-JAVA-SDK** está publicado no **Maven Central** (canal recomendado) e também no **GitHub Packages**.
 
-    ```xml
-    <dependency>
-        <groupId>solutions.held</groupId>
-        <artifactId>pncp-consulta</artifactId>
-        <version>0.1.0</version>
-    </dependency>
-    ```
+## Requisitos
+- **Java 17+** (testado nas LTS 17, 21 e 25).
+- Nenhuma credencial — a API de Consulta do PNCP é pública.
 
-=== "Gradle (Kotlin DSL)"
+## Maven Central (recomendado)
 
-    ```kotlin
-    implementation("solutions.held:pncp-consulta:0.1.0")
-    ```
+**Maven**
+```xml
+<dependency>
+    <groupId>solutions.held</groupId>
+    <artifactId>pncp-java-sdk</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
 
-## Primeira consulta
+**Gradle (Kotlin DSL)**
+```kotlin
+implementation("solutions.held:pncp-java-sdk:0.1.0")
+```
+
+> Use sempre a versão mais recente indicada no badge acima.
+
+## GitHub Packages (alternativa)
+
+O GitHub Packages exige autenticação **mesmo para pacotes públicos**. Adicione o repositório e autentique com um token pessoal (escopo `read:packages`).
+
+**`pom.xml`**
+```xml
+<repositories>
+    <repository>
+        <id>github</id>
+        <url>https://maven.pkg.github.com/Guiheld/PNCP-JAVA-SDK</url>
+    </repository>
+</repositories>
+```
+
+**`~/.m2/settings.xml`**
+```xml
+<servers>
+    <server>
+        <id>github</id>
+        <username>SEU_USUARIO_GITHUB</username>
+        <password>SEU_TOKEN_read:packages</password>
+    </server>
+</servers>
+```
+
+## Começo rápido
 
 ```java
 import solutions.held.pncp.PncpConsultaClient;
@@ -35,25 +68,11 @@ ConsultaContratacaoRequest consulta = ConsultaContratacaoRequest
 
 cliente.contratacoes()
         .streamPorPublicacao(consulta)
-        .limit(50)
-        .forEach(c -> System.out.println(c.objetoCompra()));
+        .limit(100)
+        .forEach(contratacao -> System.out.println(contratacao.objetoCompra()));
 ```
 
-## Configurando o cliente
-
-O cliente padrão já vem pronto para o portal público. Para ajustar tempos limite, novas tentativas ou a limitação de vazão, use um `PncpClientConfig`:
-
-```java
-import solutions.held.pncp.PncpClientConfig;
-import java.time.Duration;
-
-PncpClientConfig config = PncpClientConfig.builder()
-        .vazaoPorSegundo(2.0)
-        .maxTentativas(4)
-        .timeoutResposta(Duration.ofSeconds(20))
-        .build();
-
-PncpConsultaClient cliente = PncpConsultaClient.comConfig(config);
-```
-
-O cliente é imutável e seguro para uso concorrente — crie um e reutilize-o.
+## Próximos passos
+- **Consultas** por domínio (contratações, contratos, atas, PCA, instrumentos de cobrança)
+- **Paginação** automática com `Stream`
+- **Tratamento de erros** e **limites/resiliência**
